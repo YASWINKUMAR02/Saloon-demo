@@ -74,9 +74,9 @@
 }
 
 @media (max-width: 860px) {
-  .team { padding: 5rem 2rem; }
-  .grid { grid-template-columns: 1fr 1fr; }
+  .team { padding: 4rem 1.5rem; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
 }
 @media (max-width: 480px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; gap: 2rem; }
 }

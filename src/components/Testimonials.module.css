@@ -63,6 +63,7 @@
 }
 
 @media (max-width: 860px) {
-  .section { padding: 5rem 2rem; }
+  .section { padding: 4rem 1.5rem; }
+  .heading { margin-bottom: 2.25rem; }
   .list { grid-template-columns: 1fr; gap: 2rem; }
 }

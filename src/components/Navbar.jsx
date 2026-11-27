@@ -37,25 +37,32 @@ export default function Navbar({ scrolled }) {
             onMouseLeave={() => setOpen(null)}
             className={styles.item}
           >
-            <a href={item.href} className={styles.link}>
+            <a href={item.href} className={styles.link} onClick={() => setMobile(false)}>
               {item.label}{item.drop && <span className={styles.arrow}>&#8964;</span>}
             </a>
             {item.drop && open === item.label && (
               <ul className={styles.drop}>
                 {item.drop.map(d => (
-                  <li key={d}><a href={item.href} className={styles.dropLink}>{d}</a></li>
+                  <li key={d}><a href={item.href} className={styles.dropLink} onClick={() => setMobile(false)}>{d}</a></li>
                 ))}
               </ul>
             )}
           </li>
         ))}
+        <li className={styles.mobileBookItem}>
+          <a href="#send-message" className={styles.mobileBook} onClick={() => setMobile(false)}>Book Now</a>
+        </li>
       </ul>
 
       {/* Book Now — scroll to Send a message */}
       <a href="#send-message" className={styles.book}>Book Now</a>
 
       {/* Hamburger */}
-      <button className={styles.ham} onClick={() => setMobile(m => !m)} aria-label="Menu">
+      <button
+        className={`${styles.ham} ${mobile ? styles.hamOpen : ''}`}
+        onClick={() => setMobile(m => !m)}
+        aria-label={mobile ? 'Close menu' : 'Open menu'}
+      >
         <span /><span /><span />
       </button>
     </nav>

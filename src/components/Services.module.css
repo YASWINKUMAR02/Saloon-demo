@@ -100,11 +100,29 @@
 }
 
 @media (max-width: 860px) {
-  .services { padding: 5rem 2rem; }
-  .head { flex-direction: column; gap: 1.5rem; }
+  .services { padding: 4rem 1.5rem; }
+  .head { flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
   .table { grid-template-columns: 1fr; }
+  .group { padding: 2rem 0; }
   .group:nth-child(even) {
     padding-left: 0;
     border-left: none;
+  }
+  .svcName {
+    flex-shrink: 1;
+  }
+  .svcPrice {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .dots { display: none; }
+  .row {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .svcMeta {
+    gap: 0.65rem;
   }
 }

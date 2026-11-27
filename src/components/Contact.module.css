@@ -146,7 +146,8 @@
 .send:hover { background: rgba(255,255,255,0.88); }
 
 @media (max-width: 860px) {
-  .contact { padding: 5rem 2rem; }
-  .inner { grid-template-columns: 1fr; gap: 3.5rem; }
+  .contact { padding: 4rem 1.5rem; }
+  .inner { grid-template-columns: 1fr; gap: 3rem; }
   .row { grid-template-columns: 1fr; }
+  .send { width: 100%; text-align: center; }
 }
