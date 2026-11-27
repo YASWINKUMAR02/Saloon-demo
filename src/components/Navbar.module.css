@@ -1,0 +1,193 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  padding: 1.6rem 3.5rem;
+  gap: 2rem;
+  transition: background 0.35s ease, padding 0.35s ease;
+}
+
+.scrolled {
+  background: rgba(22, 22, 22, 0.96);
+  backdrop-filter: blur(10px);
+  padding: 1.2rem 3.5rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.brandMark {
+  width: 34px;
+  height: 52px;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.sub {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 4px;
+}
+
+/* Links */
+.links {
+  display: flex;
+  list-style: none;
+  margin-left: auto;
+  gap: 0.25rem;
+}
+
+.item {
+  position: relative;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: #fff;
+}
+
+.arrow {
+  font-size: 0.5rem;
+  opacity: 0.5;
+}
+
+/* Dropdown */
+.drop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 180px;
+  background: #1a1a1a;
+  border-top: 1px solid var(--accent);
+  list-style: none;
+  padding: 0.4rem 0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  animation: fd 0.18s ease;
+}
+
+@keyframes fd {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropLink {
+  display: block;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.15s;
+}
+
+.dropLink:hover {
+  color: #fff;
+}
+
+/* Book button */
+.book {
+  margin-left: 1rem;
+  padding: 0.8rem 1.9rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.book:hover {
+  border-color: #fff;
+}
+
+/* Hamburger */
+.ham {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  margin-left: auto;
+  padding: 4px;
+}
+
+.ham span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: white;
+}
+
+@media (max-width: 860px) {
+  .links {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(22, 22, 22, 0.98);
+    flex-direction: column;
+    padding: 0.5rem 0 1.5rem;
+  }
+
+  .links.mOpen {
+    display: flex;
+  }
+
+  .ham {
+    display: flex;
+  }
+
+  .book {
+    display: none;
+  }
+
+  .drop {
+    position: static;
+    border: none;
+    border-left: 1px solid var(--accent);
+    margin-left: 1.5rem;
+  }
+}
